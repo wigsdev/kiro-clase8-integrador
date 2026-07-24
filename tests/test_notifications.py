@@ -64,3 +64,35 @@ class TestSendNotification:
         assert len(service._notifications) == 1
         assert service._notifications[0]["user_id"] == "user-456"
         assert service._notifications[0]["event_type"] == "payment_received"
+
+    @pytest.mark.parametrize(
+        "user_id,message",
+        [
+            ("", "Un mensaje válido"),
+            (None, "Un mensaje válido"),
+            ("user-123", ""),
+            ("user-123", None),
+            ("", ""),
+            (None, None),
+        ],
+    )
+    def test_campos_obligatorios_vacios_lanza_valueerror(
+        self, service, user_id, message
+    ):
+        """REQ-1.3: user_id y message vacíos o nulos lanzan ValueError."""
+        with pytest.raises(ValueError, match="user_id y message son requeridos"):
+            service.send_notification(
+                user_id=user_id,
+                event_type="user_signup",
+                message=message,
+            )
+
+    def test_message_excede_500_caracteres_lanza_valueerror(self, service):
+        """REQ-1.4: message > 500 caracteres lanza ValueError."""
+        mensaje_largo = "x" * 501
+        with pytest.raises(ValueError, match="message excede 500 caracteres"):
+            service.send_notification(
+                user_id="user-123",
+                event_type="user_signup",
+                message=mensaje_largo,
+            )

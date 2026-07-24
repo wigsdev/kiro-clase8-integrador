@@ -33,8 +33,15 @@ class NotificationService:
             Diccionario con los datos de la notificación creada.
 
         Raises:
+            ValueError: Si user_id o message son nulos/vacíos, o message > 500.
             InvalidEventTypeError: Si event_type no es válido.
         """
+        if not user_id or not message:
+            raise ValueError("user_id y message son requeridos")
+
+        if len(message) > 500:
+            raise ValueError("message excede 500 caracteres")
+
         if event_type not in VALID_EVENT_TYPES:
             raise InvalidEventTypeError(event_type)
 
