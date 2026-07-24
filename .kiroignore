@@ -1,0 +1,7 @@
+.venv/
+.env
+.env.*
+*.pem
+*.key
+secrets/
+credentials/
