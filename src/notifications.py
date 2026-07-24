@@ -3,7 +3,6 @@
 import uuid
 from datetime import datetime, timezone
 
-
 # Tipos de evento válidos
 VALID_EVENT_TYPES = ["user_signup", "order_placed", "payment_received"]
 
@@ -22,9 +21,7 @@ class NotificationService:
     def __init__(self):
         self._notifications: list[dict] = []
 
-    def send_notification(
-        self, user_id: str, event_type: str, message: str
-    ) -> dict:
+    def send_notification(self, user_id: str, event_type: str, message: str) -> dict:
         """Registra una notificación con estado PENDING.
 
         Args:
